@@ -1,0 +1,46 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block main %}
+    <h1>Newsletter</h1>
+
+    {% if subscribers %}
+        <p>{{ subscribers|length }} inscrit·e{{ subscribers|length > 1 ? '·s' }}</p>
+        <p class="newsletter-actions">
+            <a class="button" href="{{ draft_link }}">Créer un email</a>
+            <button type="button" class="button" data-copy="{{ subscribers|column('email')|join(', ') }}">Copier la liste</button>
+            <span class="copy-status" role="status"></span>
+        </p>
+        {% if not draft_fits %}
+            <p class="flash flash-error newsletter-paste">La liste est trop longue pour être ajoutée automatiquement à l'email : cliquez sur « Copier la liste », puis collez-la dans le champ <strong>Cci</strong> de votre email.</p>
+        {% endif %}
+        <p class="hint">
+            « Créer un email » ouvre un brouillon dans votre messagerie, avec le lien de désinscription en bas : gardez-le.
+            Les adresses vont toujours en <strong>Cci</strong>, jamais en À ni en Cc, pour que les inscrit·es ne voient pas les adresses des autres.
+            Repartez de cette page à chaque envoi, sinon vous écririez à des personnes désinscrites.
+        </p>
+
+        <div class="table-scroll" role="region" aria-label="Inscrits à la newsletter" tabindex="0">
+        <table class="table">
+            <thead><tr><th>Adresse</th><th>Inscription</th><th></th></tr></thead>
+            <tbody>
+                {% for subscriber in subscribers %}
+                    <tr>
+                        <td>{{ subscriber.email }}</td>
+                        <td>{{ subscriber.subscribedAt|format_date(pattern: 'd MMM yyyy', locale: 'fr') }}</td>
+                        <td class="actions">
+                            {{ include('admin/_delete.html.twig', {
+                                action: path('admin_newsletter_delete'),
+                                token_id: 'delete-subscriber-' ~ subscriber.email,
+                                confirm: 'Retirer ' ~ subscriber.email ~ ' de la newsletter ?',
+                                fields: {email: subscriber.email},
+                            }) }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    {% else %}
+        <p class="hint">Aucun inscrit pour le moment. Le formulaire d'inscription se trouve en bas de la page d'accueil.</p>
+    {% endif %}
+{% endblock %}

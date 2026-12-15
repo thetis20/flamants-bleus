@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Désinscription de la newsletter — Les Flamants Bleus{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main %}
+    <section class="newsletter">
+        <h1 class="page-title">Se désinscrire de la newsletter</h1>
+        <p>Indiquez l'adresse à laquelle vous recevez nos emails : elle sera supprimée de notre liste.</p>
+        {{ include('newsletter/_form.html.twig', {action: path('newsletter_unsubscribe'), submit: 'Se désinscrire'}) }}
+    </section>
+{% endblock %}

@@ -33,6 +33,7 @@ docker compose exec app vendor/bin/phpunit
 - **Dates** : titre, date et heure, format, lieu, prix (texte libre), lien de réservation. Les dates passées disparaissent du site le lendemain.
 - **Formats** : titre, adresse de la page, description, logo.
 - **Liens suivis** : un lien `/r/<code>` qui compte les arrivées (QR code du flyer, bio Instagram…) puis redirige vers une page du site. QR code téléchargeable en SVG pour l'impression. Les robots d'aperçu de liens ne sont pas comptés ; aucune donnée sur les visiteurs n'est conservée, seulement un compteur par jour.
+- **Newsletter** : adresses inscrites depuis le bas de l'accueil. « Créer un email » ouvre un brouillon dans la messagerie du membre, liste en Cci et lien de désinscription en pied ; le site n'envoie rien lui-même. Une désinscription supprime l'adresse.
 - **Membres** : ajouter ou retirer des adresses Google.
 
 ## Déploiement

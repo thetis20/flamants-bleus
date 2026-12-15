@@ -61,4 +61,6 @@
             </div>
         </section>
     {% endif %}
+
+    {{ include('newsletter/_signup.html.twig', {form: newsletter_form, heading: 'h2'}) }}
 {% endblock %}

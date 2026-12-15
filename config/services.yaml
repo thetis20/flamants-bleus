@@ -1,6 +1,7 @@
 parameters:
     app.instagram_url: '%env(INSTAGRAM_URL)%'
     app.facebook_url: '%env(FACEBOOK_URL)%'
+    app.contact_email: 'contact@cielesflamantsbleus.fr'
 
 services:
     _defaults:
@@ -22,6 +23,7 @@ services:
     App\Repository\EventRepositoryInterface: '@App\Repository\Firestore\FirestoreEventRepository'
     App\Repository\VenueRepositoryInterface: '@App\Repository\Firestore\FirestoreVenueRepository'
     App\Repository\MemberRepositoryInterface: '@App\Repository\Firestore\FirestoreMemberRepository'
+    App\Repository\SubscriberRepositoryInterface: '@App\Repository\Firestore\FirestoreSubscriberRepository'
     App\Repository\TrackingLinkRepositoryInterface: '@App\Repository\Firestore\FirestoreTrackingLinkRepository'
 
     app.logo_adapter:
@@ -67,6 +69,9 @@ when@test:
             public: true
         App\Repository\MemberRepositoryInterface:
             class: App\Repository\InMemory\InMemoryMemberRepository
+            public: true
+        App\Repository\SubscriberRepositoryInterface:
+            class: App\Repository\InMemory\InMemorySubscriberRepository
             public: true
         App\Repository\TrackingLinkRepositoryInterface:
             class: App\Repository\InMemory\InMemoryTrackingLinkRepository

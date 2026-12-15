@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription enregistrée — Les Flamants Bleus{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main %}
+    <section class="newsletter">
+        <h1 class="page-title">Merci, c'est noté !</h1>
+        <p>Vous recevrez nos prochaines dates par email.</p>
+        <p class="newsletter-note">Vous changez d'avis ? <a href="{{ path('newsletter_unsubscribe') }}">Se désinscrire</a></p>
+        <p><a class="button" href="{{ path('home') }}">Retour à l'accueil</a></p>
+    </section>
+{% endblock %}

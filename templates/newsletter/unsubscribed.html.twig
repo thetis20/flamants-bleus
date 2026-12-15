@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Désinscription enregistrée — Les Flamants Bleus{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main %}
+    <section class="newsletter">
+        <h1 class="page-title">Désinscription enregistrée</h1>
+        <p>Si cette adresse figurait dans notre liste, elle vient d'être supprimée.</p>
+        <p class="newsletter-note">Vous recevez encore nos emails ? Vérifiez l'adresse utilisée ou écrivez-nous à <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+        <p><a class="button" href="{{ path('home') }}">Retour à l'accueil</a></p>
+    </section>
+{% endblock %}

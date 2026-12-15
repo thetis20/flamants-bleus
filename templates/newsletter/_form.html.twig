@@ -1,0 +1,6 @@
+{# expects: form, action, submit #}
+{{ form_start(form, {action: action, attr: {class: 'newsletter-form'}}) }}
+    {{ form_row(form.email) }}
+    <div class="newsletter-trap" aria-hidden="true">{{ form_row(form.website) }}</div>
+    <button type="submit" class="button">{{ submit }}</button>
+{{ form_end(form) }}

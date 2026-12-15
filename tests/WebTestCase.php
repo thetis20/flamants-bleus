@@ -9,6 +9,7 @@ use App\Model\Venue;
 use App\Repository\EventRepositoryInterface;
 use App\Repository\FormatRepositoryInterface;
 use App\Repository\MemberRepositoryInterface;
+use App\Repository\SubscriberRepositoryInterface;
 use App\Repository\TrackingLinkRepositoryInterface;
 use App\Repository\VenueRepositoryInterface;
 use App\Security\MemberUser;
@@ -55,6 +56,11 @@ abstract class WebTestCase extends BaseWebTestCase
     protected function links(): TrackingLinkRepositoryInterface
     {
         return static::getContainer()->get(TrackingLinkRepositoryInterface::class);
+    }
+
+    protected function subscribers(): SubscriberRepositoryInterface
+    {
+        return static::getContainer()->get(SubscriberRepositoryInterface::class);
     }
 
     protected function loginAsMember(string $email = 'alice@gmail.com'): void

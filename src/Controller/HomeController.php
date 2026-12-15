@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Agenda;
+use App\Form\NewsletterType;
 use App\Repository\FormatRepositoryInterface;
 use App\Repository\VenueRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,6 +19,7 @@ final class HomeController extends AbstractController
             'rows' => $agenda->upcoming(),
             'formats' => $formats->all(),
             'venues' => $venues->onHome(),
+            'newsletter_form' => $this->createForm(NewsletterType::class),
         ]);
     }
 }
